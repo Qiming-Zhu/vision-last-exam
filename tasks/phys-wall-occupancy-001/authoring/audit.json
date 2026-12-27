@@ -1,0 +1,370 @@
+{
+  "input_sha256": "8689a39a75d278bb9d62f5c81cc9e0d52632358f4aa9ea89b5d01425029a9ccd",
+  "raw_windows": [
+    {
+      "window": "0000",
+      "route_sha256": "89c5c88292877a0a08c65b83cb8c218c6b3d37a9de3edfe243cf0ffff60a54b9",
+      "video_npy_sha256": "d0a78ecc8da7d50e63ec760d08d378fe2b588f35ce8121c0f17b4d3d28f4714b",
+      "trimmed": 0
+    },
+    {
+      "window": "0001",
+      "route_sha256": "160361e53f78ff9186d82a4b3408fe37ffbeafa1d391b393843a9a8dffa709e6",
+      "video_npy_sha256": "dc8d0328e4e220f09c22cdf61c0daf09c69d3f126dceee2654a811f6ecdef3dd",
+      "trimmed": 130
+    },
+    {
+      "window": "0002",
+      "route_sha256": "2bfcfdb92a438ca77d5ead7463f199fd8162e61783901c41416655be9f18fd79",
+      "video_npy_sha256": "d2a30cc0db57d9bf8788a6b85173fc95e1bda9061190f36cadcb80adaa9e9d4a",
+      "trimmed": 130
+    },
+    {
+      "window": "0003",
+      "route_sha256": "7b8e9916db02928b8fe4a66a691f4eb56fd654f5bff5205a658890a143bd836e",
+      "video_npy_sha256": "67adea00186e2501d547071b18cc71c94cf3f65c76840dc0a85b529eba7a99d6",
+      "trimmed": 130
+    },
+    {
+      "window": "0004",
+      "route_sha256": "25f74c4c70c871258992bc9dc5b5bcd05fc693b3b37cee010fa7fa04a67f329d",
+      "video_npy_sha256": "a3f7fbfce8cc7d2ab4eac734990cd1233f654f5caea8a1ca7abfea5c38617e85",
+      "trimmed": 130
+    }
+  ],
+  "matching_wall_frames": 730,
+  "gt": {
+    "counts": [
+      32,
+      0,
+      0,
+      37,
+      48,
+      0,
+      0,
+      5
+    ]
+  },
+  "constant_gauge_frames": 480,
+  "marker_match": 250,
+  "overhead_transitions_1based": [
+    28,
+    191,
+    283,
+    454,
+    539,
+    726
+  ],
+  "gt_threshold_sweep": {
+    "0.49": [
+      33,
+      0,
+      0,
+      38,
+      49,
+      0,
+      0,
+      7
+    ],
+    "0.49606299212598426": [
+      33,
+      0,
+      0,
+      38,
+      48,
+      0,
+      0,
+      6
+    ],
+    "0.5": [
+      32,
+      0,
+      0,
+      37,
+      48,
+      0,
+      0,
+      5
+    ],
+    "0.5039370078740157": [
+      32,
+      0,
+      0,
+      37,
+      48,
+      0,
+      0,
+      5
+    ],
+    "0.51": [
+      32,
+      0,
+      0,
+      36,
+      47,
+      0,
+      0,
+      3
+    ]
+  },
+  "estimate": {
+    "counts": [
+      32,
+      0,
+      0,
+      37,
+      49,
+      0,
+      0,
+      5
+    ],
+    "reward": 1,
+    "largest_error": 1
+  },
+  "predicted_transitions_1based": [
+    28,
+    191,
+    283,
+    454,
+    540,
+    726
+  ],
+  "correct_side_frames": 479,
+  "threshold_half_pixel": [
+    {
+      "counts": [
+        31,
+        0,
+        0,
+        36,
+        49,
+        0,
+        0,
+        3
+      ],
+      "reward": 1,
+      "largest_error": 2
+    },
+    {
+      "counts": [
+        32,
+        0,
+        0,
+        37,
+        49,
+        0,
+        0,
+        5
+      ],
+      "reward": 1,
+      "largest_error": 1
+    },
+    {
+      "counts": [
+        32,
+        0,
+        0,
+        37,
+        49,
+        0,
+        0,
+        7
+      ],
+      "reward": 1,
+      "largest_error": 2
+    }
+  ],
+  "jitter_half_pixel": {
+    "tested": 1000,
+    "passed": 1000,
+    "largest_error": 5,
+    "median_error": 1.0,
+    "p95_error": 2.0
+  },
+  "nearby": {
+    "tested": 27,
+    "passed": 27,
+    "min_counts": [
+      30,
+      0,
+      0,
+      33,
+      48,
+      0,
+      0,
+      0
+    ],
+    "max_counts": [
+      34,
+      0,
+      0,
+      40,
+      49,
+      0,
+      0,
+      9
+    ],
+    "largest_error": 5
+  },
+  "extended": {
+    "tested": 480,
+    "passed": 245,
+    "min_counts": [
+      26,
+      0,
+      0,
+      0,
+      43,
+      0,
+      0,
+      0
+    ],
+    "max_counts": [
+      39,
+      8,
+      4,
+      41,
+      50,
+      0,
+      10,
+      45
+    ],
+    "largest_error": 40
+  },
+  "median_16x16": {
+    "counts": [
+      33,
+      0,
+      0,
+      38,
+      49,
+      0,
+      0,
+      5
+    ],
+    "reward": 1,
+    "largest_error": 1
+  },
+  "median_all": {
+    "counts": [
+      34,
+      0,
+      0,
+      34,
+      49,
+      0,
+      0,
+      0
+    ],
+    "reward": 1,
+    "largest_error": 5
+  },
+  "controls": {
+    "wall_held_after_calibration": {
+      "counts": [
+        43,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reward": 0,
+      "largest_error": 48
+    },
+    "mean_brightness_only": {
+      "counts": [
+        36,
+        0,
+        34,
+        60,
+        42,
+        0,
+        0,
+        0
+      ],
+      "reward": 0,
+      "largest_error": 34
+    },
+    "mean_brightness_detrended": {
+      "counts": [
+        30,
+        0,
+        24,
+        60,
+        49,
+        0,
+        0,
+        0
+      ],
+      "reward": 0,
+      "largest_error": 24
+    },
+    "periodic_marker_only": {
+      "counts": [
+        27,
+        0,
+        0,
+        50,
+        37,
+        0,
+        0,
+        40
+      ],
+      "reward": 0,
+      "largest_error": 35
+    },
+    "marker_only_constant_last": {
+      "counts": [
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60
+      ],
+      "reward": 0,
+      "largest_error": 60
+    },
+    "reversed_test_wall": {
+      "counts": [
+        11,
+        0,
+        0,
+        51,
+        45,
+        0,
+        0,
+        27
+      ],
+      "reward": 0,
+      "largest_error": 22
+    },
+    "shuffle_marker": {
+      "tested": 25,
+      "passed": 0,
+      "min_largest_error": 32
+    },
+    "shuffle_test_wall": {
+      "tested": 25,
+      "passed": 0,
+      "min_largest_error": 30
+    },
+    "one_frame_per_test_block": {
+      "tested": 60,
+      "passed": 11,
+      "min_largest_error": 5
+    },
+    "marker_period_sweep": {
+      "tested": 251,
+      "passed": 0,
+      "min_largest_error": 12
+    }
+  },
+  "boundary_cases_checked": 23,
+  "constant_count_passes": []
+}

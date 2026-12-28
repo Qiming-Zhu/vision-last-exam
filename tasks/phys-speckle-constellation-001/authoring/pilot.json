@@ -1,0 +1,325 @@
+{
+  "task": "phys-speckle-constellation-001",
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "agent": "Codex CLI 0.180.0-alpha.5.1",
+  "adapter": "local Harbor 0.3.0 account adapter with MCP access limited to the Docker workspace",
+  "airgapped": true,
+  "web_search": 0,
+  "network": "none",
+  "workspace": {
+    "files": [
+      "input.mp4"
+    ],
+    "safe": true
+  },
+  "pilot_copy": "allow_internet=false with the equivalent cached Dockerfile. Agent timeout overridden to 5400 s.",
+  "agent_timeout_sec": 5400,
+  "agent_start_utc": "2026-12-28T09:47:11.760+00:00",
+  "agent_end_utc": "2026-12-28T09:54:43.280+00:00",
+  "agent_duration_s": 451.52,
+  "workspace_calls": 31,
+  "reconnections": 0,
+  "workspace_tool_errors": 0,
+  "trials": 1,
+  "submitted_sha256": "f46e4490e5d007fe63fd00c7544d6b99fd5008e1dd2316dc09516868c68bd789",
+  "answer": {
+    "centers": [
+      [
+        158.22,
+        36.63
+      ],
+      [
+        454.94,
+        71.38
+      ],
+      [
+        301.4,
+        97.27
+      ],
+      [
+        178.49,
+        112.8
+      ],
+      [
+        37.98,
+        125.76
+      ],
+      [
+        355.03,
+        211.61
+      ],
+      [
+        462.57,
+        217.08
+      ],
+      [
+        193.78,
+        244.55
+      ],
+      [
+        365.62,
+        255.73
+      ],
+      [
+        80.17,
+        272.57
+      ],
+      [
+        198.38,
+        291.1
+      ],
+      [
+        465.54,
+        355.43
+      ],
+      [
+        265.67,
+        354.89
+      ],
+      [
+        58.63,
+        396.4
+      ],
+      [
+        158.54,
+        402.9
+      ],
+      [
+        260.06,
+        453.79
+      ],
+      [
+        366.95,
+        464.05
+      ]
+    ]
+  },
+  "verifier": {
+    "reward": 1,
+    "continuous_score": 1.0,
+    "distinct_hits": 17,
+    "nearest_errors": [
+      1.1140766954040642,
+      2.8517239184016736,
+      1.2552586942005992,
+      0.42005949406097465,
+      1.1562512503946687,
+      0.8787209469523717,
+      0.7291531364163909,
+      0.5306598200547521,
+      0.25942243542145693,
+      0.18021004977966038,
+      0.5191003458514207,
+      0.0806225774829855,
+      0.6332456079595026,
+      1.25697902138437,
+      0.723120684523593,
+      0.5957128490345001,
+      0.4898407943372683
+    ]
+  },
+  "regrade_matches": true,
+  "analysis": "The run recovered all 17 distinct centers, with 0.80 pixel mean and 2.85 pixel maximum error. This shows accurate optical reconstruction given the guide trajectory. The pilot passed. The time includes computation and tool use, and is not a measurement of private reasoning time.",
+  "control_runs": {
+    "Harbor_0.31.0_oracle": 1,
+    "Harbor_0.31.0_nop": 0
+  },
+  "sha256": {
+    "instruction.md": "c517a6b5f7e53c39d90f9e9dd5210c12ee6c546611abaa85d1c361a3f0e22a61",
+    "solution/reference.py": "6bb7d7f5c53d62cfa453ececd958486168a7fcc55eedceb57adfc058e8b61085",
+    "solution/solve.sh": "744b5201e32870b062e5655a443210295de4cdcc8f13e697e3a336cd481e82f6",
+    "environment/assets/input.mp4": "0e18e2a28668a0738971854b25224c9494e328e164a3ad73477bd46006075056",
+    "tests/gt.json": "4d37c7a20416d144fa4a05fa4e57ebdbe4d6493f868f24f5f2672cadafd46583",
+    "tests/evaluate.py": "525c57dbcc54a51c2317fc675ce79c1094b1272c567fed5f2ccf1036147bffd8",
+    "tests/test.sh": "d14fbbf6cb1afd4ea8444575e453e9588e7d12e29565e7526636ca893107a1c8"
+  },
+  "calls_elapsed_s": [
+    [
+      11.85,
+      12.54,
+      "exec_command",
+      "completed"
+    ],
+    [
+      21.01,
+      22.12,
+      "exec_command",
+      "completed"
+    ],
+    [
+      22.12,
+      22.28,
+      "view_image",
+      "completed"
+    ],
+    [
+      22.28,
+      22.43,
+      "view_image",
+      "completed"
+    ],
+    [
+      39.95,
+      41.28,
+      "exec_command",
+      "completed"
+    ],
+    [
+      41.28,
+      41.3,
+      "view_image",
+      "completed"
+    ],
+    [
+      41.3,
+      41.47,
+      "view_image",
+      "completed"
+    ],
+    [
+      41.48,
+      41.6,
+      "view_image",
+      "completed"
+    ],
+    [
+      56.72,
+      57.33,
+      "exec_command",
+      "completed"
+    ],
+    [
+      57.33,
+      57.36,
+      "view_image",
+      "completed"
+    ],
+    [
+      57.36,
+      57.4,
+      "view_image",
+      "completed"
+    ],
+    [
+      57.4,
+      57.43,
+      "view_image",
+      "completed"
+    ],
+    [
+      57.44,
+      57.48,
+      "view_image",
+      "completed"
+    ],
+    [
+      79.96,
+      82.17,
+      "exec_command",
+      "completed"
+    ],
+    [
+      102.67,
+      103.37,
+      "exec_command",
+      "completed"
+    ],
+    [
+      131.01,
+      133.59,
+      "exec_command",
+      "completed"
+    ],
+    [
+      153.03,
+      153.97,
+      "exec_command",
+      "completed"
+    ],
+    [
+      169.34,
+      169.91,
+      "exec_command",
+      "completed"
+    ],
+    [
+      187.67,
+      189.04,
+      "exec_command",
+      "completed"
+    ],
+    [
+      193.8,
+      195.07,
+      "exec_command",
+      "completed"
+    ],
+    [
+      262.57,
+      263.98,
+      "exec_command",
+      "completed"
+    ],
+    [
+      275.65,
+      276.16,
+      "exec_command",
+      "completed"
+    ],
+    [
+      290.69,
+      291.49,
+      "exec_command",
+      "completed"
+    ],
+    [
+      306.58,
+      307.55,
+      "exec_command",
+      "completed"
+    ],
+    [
+      307.55,
+      307.71,
+      "view_image",
+      "completed"
+    ],
+    [
+      338.24,
+      341.56,
+      "exec_command",
+      "completed"
+    ],
+    [
+      354.15,
+      365.57,
+      "exec_command",
+      "completed"
+    ],
+    [
+      396.27,
+      398.45,
+      "exec_command",
+      "completed"
+    ],
+    [
+      413.91,
+      414.48,
+      "exec_command",
+      "completed"
+    ],
+    [
+      430.85,
+      431.17,
+      "exec_command",
+      "completed"
+    ],
+    [
+      440.31,
+      440.36,
+      "exec_command",
+      "completed"
+    ]
+  ]
+}

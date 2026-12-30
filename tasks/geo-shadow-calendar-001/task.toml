@@ -1,0 +1,40 @@
+schema_version = "1.4"
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/geo-shadow-calendar-001"
+version = "0.1.0"
+description = "Infer a missing timestamp from two views of sunlight in a town square."
+keywords = ["vle", "solar geometry", "shadows", "perspective", "timestamp"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D05 Civil & Earth Sciences"
+capability = "III. Super-Decoding"
+modality = "multi_image"
+source_platform = "Foto-Webcam.eu / Stadt Husum"
+source_id = "husum-marktplatz 2025/06/22/1000 and 2025/09/29/1400"
+source_license = "Foto-Webcam.eu camera-specific Internet publication terms with clickable credit to www.foto-webcam.eu (see NOTICE)"
+face_policy = "strict_zero_face"
+audio_removed = true
+image_count = 2
+image_resolution = "2816x1584"
+reward_rule = "One valid UTC+02:00 timestamp. Calendar date within 3 days AND time of day within 60 minutes, both inclusive."
+
+[agent]
+timeout_sec = 5400
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

@@ -1,16 +1,5 @@
-Two photographs, `/workspace/A.png` and `/workspace/B.png`, show the same square
-in Husum, Germany (54.477235° N, 9.050917° E) from a fixed camera. A was taken
-on 2025-06-22 at 10:00. B was taken later in the same year. Use UTC+02:00
-throughout, regardless of daylight saving time.
+`/workspace/A.png` and `/workspace/B.png` were taken in Husum, Germany (54.476987° N, 9.051664° E). A was taken on July 2 at 12:06 (UTC+02:00).
 
-Use the shadows in the two photos to infer the date and time of B.
+When was B taken? Write its date and time (UTC+02:00) to `/workspace/answer.json` as `{"timestamp":"MM-DD HH:MM"}`.
 
-Write `/workspace/answer.json` as a single UTF-8 JSON object of at most 4096 bytes
-with exactly one key, `timestamp`. Its value must be a valid Gregorian date and
-24-hour time in the exact zero-padded format `YYYY-MM-DD HH:MM`. Do not include
-seconds, a timezone suffix, duplicate keys or other fields.
-
-Score 1 if both the absolute calendar-date error is at most 3 days and the
-absolute difference in minutes since midnight is at most 60 minutes. Both
-limits are inclusive. Compare date and clock time separately, without wrapping
-at midnight. Missing or invalid answers score 0.
+Use a single UTF-8 JSON object (at most 4096 bytes) with only this key and a zero-padded 24-hour timestamp. An optional YYYY- prefix is ignored. Score 1 if the date is within ±10 calendar days and the clock time is within ±60 minutes, inclusive. Compare them separately on a common leap-year calendar with no wraparound. Otherwise, including invalid or missing answers, score 0.

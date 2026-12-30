@@ -1,4 +1,3 @@
-# VLE solver environment. solution/ and tests/ are never part of this build context.
 FROM python:3.11-slim
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -14,13 +13,11 @@ RUN pip install --no-cache-dir \
     scipy
 
 WORKDIR /workspace
-# Archived originals are available only while building this layer.
-# Exclude both clock faces and all image metadata from the solver workspace.
+# The archive JPEG never enters a runtime layer. Exclude the clock from B.
+COPY assets/A.png /workspace/A.png
 RUN --mount=type=bind,source=assets,target=/capture \
-    set -eu; for name in A B; do \
-        ffmpeg -nostdin -loglevel error -i "/capture/$name.jpg" -map_metadata -1 \
-          -vf 'crop=w=2816:h=1584:x=1920:y=2150:exact=1' -frames:v 1 \
-          -c:v png -fflags +bitexact -flags:v +bitexact "/workspace/$name.png"; \
-    done
+    ffmpeg -nostdin -loglevel error -i /capture/B.jpg -map_metadata -1 \
+      -filter_complex '[0:v]crop=2816:1584:1920:2150:exact=1,format=rgb24,format=gbrp,split=3[x][y][mask];[y]gblur=sigma=6[blur];[mask]lutrgb=r=0:g=0:b=0,drawbox=932:1065:22:25:white:fill[m];[x][blur][m]maskedmerge,format=rgb24' \
+      -frames:v 1 -c:v png -pix_fmt rgb24 -fflags +bitexact -flags:v +bitexact /workspace/B.png
 
 CMD ["sleep", "infinity"]

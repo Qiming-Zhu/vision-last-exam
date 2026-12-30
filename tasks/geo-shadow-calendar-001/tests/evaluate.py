@@ -6,8 +6,8 @@ import json
 from pathlib import Path
 import re
 
-FORMAT = "%Y-%m-%d %H:%M"
-DATE_LIMIT = 3
+FORMAT = "%m-%d %H:%M"
+DATE_LIMIT = 10
 CLOCK_LIMIT = 60
 
 
@@ -19,6 +19,16 @@ def unique_object(pairs):
 
 def reject_constant(value):
     raise ValueError(value)
+
+
+def parse_stamp(text):
+    if not isinstance(text, str) or not re.fullmatch(
+        r"(?:[0-9]{4}-)?[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}", text
+    ):
+        raise ValueError("invalid timestamp")
+    # Strip the optional year before validating. Use a common leap calendar
+    # for both dates so a bare Feb 29 is valid and no year affects scoring.
+    return datetime.strptime("2000-" + text[-11:], "%Y-" + FORMAT)
 
 
 def parse_answer(path):
@@ -35,17 +45,13 @@ def parse_answer(path):
     )
     if not isinstance(doc, dict) or set(doc) != {"timestamp"}:
         raise ValueError("invalid schema")
-    text = doc["timestamp"]
-    if not isinstance(text, str) or not re.fullmatch(
-        r"[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}", text
-    ):
-        raise ValueError("invalid timestamp")
-    return datetime.strptime(text, FORMAT)
+    return parse_stamp(doc["timestamp"])
 
 
 def evaluate(gt, path):
     try:
         pred = parse_answer(path)
+        gt = gt.replace(year=2000)
     except (OSError, ValueError, RecursionError, OverflowError):
         return {"reward": 0, "valid": False}
     day_delta = (pred.date() - gt.date()).days
@@ -65,6 +71,6 @@ if __name__ == "__main__":
         parser.add_argument("--" + key, type=Path, required=True)
     args = parser.parse_args()
     truth = json.loads(args.gt.read_text(encoding="utf-8"))["timestamp"]
-    result = evaluate(datetime.strptime(truth, FORMAT), args.pred)
+    result = evaluate(parse_stamp(truth), args.pred)
     args.report.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     args.reward.write_text(str(result["reward"]) + "\n", encoding="ascii")

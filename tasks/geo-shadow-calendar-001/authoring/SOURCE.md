@@ -4,7 +4,7 @@ This revision replaces the earlier fixed-view pair in place. It keeps one task a
 
 ## Solvability Reason
 
-The two pedestrians near the bottom of A cast visible shadows, and the low fountain apron, a circular utility cover and two lamp bases identify matching locations in B. The reference time anchors the solar bearing in A, the ground landmarks transfer that bearing between views, and four lamp caps, feet and elliptical shadows in B constrain solar elevation and azimuth. The sun direction admits a spring and a late-summer date, but B has a dense broadleaf canopy and flowering planters, unlike the sparse trees in the same square in mid-April. The late-summer estimate is inside both limits at all five tested camera centers and on both separate control exposures, although larger point errors can exceed the limits and vegetation alone cannot prove the season.
+The July 2 timestamp and two pedestrian shadows in A anchor the solar bearing, which transfers to B through two lamp bases, a utility cover and four points on the fountain apron. The caps, feet and shadows of four lamps in B give two candidate times, April 12 at 15:43 and September 2 at 15:42. The dense canopy above the white storefront in B resembles the fully leafed trees to the right of the church in A, favoring early September over mid-April at 54.48° N. For the late-summer choice, the five tested principal points give errors of 8–9 days and 18–47 minutes, within the respective limits of 10 days and 60 minutes.
 
 ## Sources and processing
 
@@ -16,9 +16,13 @@ The two pedestrians near the bottom of A cast visible shadows, and the low fount
 
 ## What can be inferred
 
-A separate Codex assistant read the image points before consulting B's timestamp. [Measurements and assumptions](measurements.md) and the [frozen calculation](../solution/recover.py) make the resulting check reproducible. The script replays measured points. It does not find the landmarks automatically. The only direct pixel measurement in the solution wrapper is a tree-canopy check in B. The median normalized excess-green index in the specified patch is about 0.155. The 0.05 cutoff encodes the scene-specific judgment about foliage.
+A separate Codex assistant measured the image points before consulting B's timestamp. The [reference calculation](../solution/recover.py) replays those annotations. It does not locate the landmarks automatically. The [nominal fit](nominal.txt) gives two dates with almost the same sun direction. The September estimate is eight days late and 18 minutes early. Geometry alone cannot distinguish the two seasons.
 
-Geometry gives April 12 at 15:43 or September 2 at 15:42. See [nominal output](nominal.txt). The latter is eight days late and 18 minutes early. A calendar cannot be recovered uniquely from solar direction alone. For example, April 17 at approximately 15:57 and the actual B exposure have nearly the same sun direction. The [April 17 archive view at 16:00](https://www.foto-webcam.eu/webcam/husum-marktplatz/2025/04/17/1600) gives an external check on tree cover. Solvers do not see this comparison image.
+### Choosing a season offline
+
+A supplies a dated summer comparison. In the July 2 view, the trees to the right of the church have dense crowns. In B, leaves obscure much of the white storefront and cover the outer branches, with scattered sunlit patches in the shade below. This degree of leaf cover resembles July more closely than we would expect in mid-April in northern Germany. The [measurement notes](measurements.md#seasonal-comparison-using-the-two-inputs) locate both regions in the supplied PNGs. A solver can make this comparison without another photograph or an archive lookup.
+
+The photographs show different views in different years. The comparison does not require identifying individual trees across views. It supports late summer but cannot exclude unusually early leaf development. The [solution wrapper](../solution/solve.sh) uses a fixed greenness cutoff in B as a proxy for this visual judgment. It does not compare the two crowns automatically. The cutoff alone cannot establish a unique season.
 
 ## Calibration evidence for the revised limits
 
@@ -41,7 +45,7 @@ Two other exposures were designated before measuring their fit errors. Both had 
 | [Aug 18, 16:00](https://www.foto-webcam.eu/webcam/husum-marktplatz/2025/08/18/1600) | Aug 26, 15:42 | +8, −18 |
 | [Aug 20, 16:00](https://www.foto-webcam.eu/webcam/husum-marktplatz/2025/08/20/1600) | Aug 28, 15:41 | +8, −19 |
 
-Both controls pass and show a systematic offset close to the date boundary. They cover the same hour and season. [Control points](controls/marks.json) and [all control scores](controls/scores.csv) include the variants without translation and five ellipse thresholds. No fitted offset from these controls is applied to B.
+Both controls pass and show a systematic offset close to the date boundary. Both are August observations at the same hour. The [control calculation](controls/predict.py) takes the late-summer solution for both, so these controls test the geometry only. They cannot validate the seasonal choice or the greenness cutoff. [Control points](controls/marks.json) and [all control scores](controls/scores.csv) include the variants without translation and five ellipse thresholds. No fitted offset from these controls is applied to B.
 
 ## Model evaluation and baselines
 
@@ -52,7 +56,9 @@ Two local, independent GPT-6.3 Astra xhigh runs used Codex CLI through a Harbor 
 | [First](pilot.json) | Aug 24, 16:23 | 3010.07 s | −1, +23 | 1 |
 | [Repeat, Fast requested](repeat.json) | Aug 27, 16:15 | 2037.91 s | +2, +15 | 1 |
 
-Both runs passed. The second run's recorded tools show a two-camera fit using fountain geometry, streetlights and pedestrian shadows. It also checked perspective with the round clock face in A, compared seasonal evidence and checked the fountain shadow. This is a candidate for human difficulty review under §2.2. The result does not demonstrate a frontier failure. Locating and identifying the measurements across the views remains essential to the reference method.
+The repeat pilot fit both cameras using the fountain, lamps and pedestrian shadows. It checked perspective with the clock face in A and checked the fountain shadow. Its saved progress messages explicitly considered both seasons and cited the full canopy among the reasons for choosing late summer. The first pilot's saved result does not establish why it chose August.
+
+A separate airgapped Astra xhigh diagnostic used the release images and scoring paragraph with the location withheld. It also considered both seasons and cited the canopy. It submitted Aug 24 at 16:15 and scored 1. This changed-prompt diagnostic is separate from the two pilots above. Neither run with recorded seasonal reasoning had access to a spring comparison image or the web. These observations show that the cue was usable offline. They do not prove uniqueness or demonstrate a frontier failure. We request human difficulty review under §2.2.
 
 Post-hoc prompt-only probes copying A or pairing its date with mean solar noon (13:24) score 0. There are no sidecars. A uniform valid minute over a 366-day calendar succeeds with probability 21 × 121 / (366 × 1440), about 0.48%. A separate registration diagnostic tried SIFT and ORB at 1060 and 1440 pixels wide, Lowe ratios 0.65, 0.75, 0.85 and 0.90, and affine RANSAC thresholds 3 and 8 normalized pixels. Four of 32 settings failed to produce a transform. The smallest median transfer error at the seven ground landmarks on the public inputs was 254 pixels at 1060-pixel width. This tests a generic alignment shortcut only.
 
